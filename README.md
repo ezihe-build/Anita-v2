@@ -8,7 +8,7 @@ the only bot enabled by the website.
 
 ```bash
 npm install
-npm install --prefix bots/anita-v2 --ignore-scripts
+npm install --prefix bots/anita-v2 --legacy-peer-deps --ignore-scripts
 npm rebuild sharp --prefix bots/anita-v2
 npm start
 ```
@@ -28,6 +28,7 @@ npm test
 ```
 
 Set `PORT` in `.env` or your process environment to change the website port.
+Set `HUGGING_FACE_TOKEN` if you want to use Anita's image-generation features.
 
 ## Bot catalog
 
