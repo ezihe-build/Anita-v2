@@ -37,13 +37,19 @@ function createApp({ botManager = new BotManager(), pairingManager } = {}) {
     }
 
     try {
-      const result = await manager.requestPairingCode(botId, phoneNumber);
-      response.json(result);
+      const result = manager.startPairingCode(botId, phoneNumber);
+      response.status(202).json(result);
     } catch (error) {
       response.status(400).json({
         error: error.message || "Could not create a pairing code."
       });
+
     }
+  });
+
+  app.get("/api/pair/:botId", (request, response) => {
+    const status = manager.getPairingStatus(request.params.botId);
+    response.json(status);
   });
 
   app.use((error, _request, response, _next) => {

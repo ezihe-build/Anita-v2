@@ -21,7 +21,8 @@ test("serves the bot catalog and validates pair requests", async () => {
       status: () => ({ running: false, pid: null })
     },
     pairingManager: {
-      requestPairingCode: async () => ({ status: "code-ready", code: "ABCD-EFGH" })
+      startPairingCode: () => ({ status: "connecting", code: null }),
+      getPairingStatus: () => ({ status: "code-ready", code: "ABCD-EFGH" })
     }
   });
   const server = app.listen(0);
@@ -42,6 +43,21 @@ test("serves the bot catalog and validates pair requests", async () => {
       body: JSON.stringify({ botId: "anita-v2" })
     });
     assert.equal(invalidResponse.status, 400);
+
+    const pairResponse = await fetch(`${baseUrl}/api/pair`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        botId: "anita-v2",
+        phoneNumber: "+234 801 234 5678"
+      })
+    });
+    assert.equal(pairResponse.status, 202);
+
+    const statusResponse = await fetch(`${baseUrl}/api/pair/anita-v2`);
+    assert.equal(statusResponse.status, 200);
+    const status = await statusResponse.json();
+    assert.equal(status.code, "ABCD-EFGH");
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => (error ? reject(error) : resolve()));

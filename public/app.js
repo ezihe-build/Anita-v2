@@ -95,18 +95,41 @@ pairForm.addEventListener("submit", async (event) => {
       throw new Error(data.error || "Could not create a pairing code.");
     }
 
-    if (data.status === "already-paired") {
-      result.className = "result success";
-      result.textContent = "This bot is already paired and is starting.";
-      return;
+    if (data.status !== "connecting") {
+      throw new Error(data.error || "Could not start pairing.");
     }
 
-    const label = document.createElement("span");
-    label.textContent = "Your pairing code";
-    const code = document.createElement("strong");
-    code.textContent = data.code;
-    result.className = "result success";
-    result.replaceChildren(label, code);
+    result.className = "result";
+    result.textContent = "Waiting for WhatsApp...";
+
+    const deadline = Date.now() + 45000;
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const statusResponse = await fetch(`/api/pair/${encodeURIComponent(selectedBotId)}`);
+      const status = await statusResponse.json();
+
+      if (status.status === "code-ready") {
+        const label = document.createElement("span");
+        label.textContent = "Your pairing code";
+        const code = document.createElement("strong");
+        code.textContent = status.code;
+        result.className = "result success";
+        result.replaceChildren(label, code);
+        return;
+      }
+
+      if (status.status === "already-paired") {
+        result.className = "result success";
+        result.textContent = "This bot is already paired and is starting.";
+        return;
+      }
+
+      if (status.status === "error") {
+        throw new Error(status.error);
+      }
+    }
+
+    throw new Error("WhatsApp did not respond. Please try again.");
   } catch (error) {
     result.className = "result error";
     result.textContent =
