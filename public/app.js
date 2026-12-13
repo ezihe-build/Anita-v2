@@ -76,10 +76,14 @@ pairForm.addEventListener("submit", async (event) => {
   result.className = "result";
   result.textContent = "";
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 45000);
+
   try {
     const response = await fetch("/api/pair", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
       body: JSON.stringify({
         botId: selectedBotId,
         phoneNumber: phoneNumber.value
@@ -105,8 +109,12 @@ pairForm.addEventListener("submit", async (event) => {
     result.replaceChildren(label, code);
   } catch (error) {
     result.className = "result error";
-    result.textContent = error.message;
+    result.textContent =
+      error.name === "AbortError"
+        ? "WhatsApp did not respond. Please try again."
+        : error.message;
   } finally {
+    clearTimeout(timeout);
     pairButton.disabled = false;
     pairButton.textContent = "Get pairing code";
   }
