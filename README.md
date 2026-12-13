@@ -20,6 +20,10 @@ The old bot's dependencies are installed separately because its source package
 is kept unchanged. The pairing credentials are saved under
 `bots/anita-v2/lib/Sessions`, which is ignored by Git.
 
+The website uses Baileys 7.2.1 to request pairing codes because that version
+waits for WhatsApp to confirm the pairing request. Anita v2 itself keeps its
+original 6.6.0 runtime.
+
 ## Development
 
 ```bash
