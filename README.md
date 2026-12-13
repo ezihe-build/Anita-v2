@@ -1,14 +1,36 @@
-# Anita-v2
+# Anita Bot Deployer
 
-This repository is being prepared to restore the old Anita bot.
+A small universal bot launcher with a WhatsApp pairing-code interface. The
+original Queen Anita v2 source is preserved in `bots/anita-v2` and is currently
+the only bot enabled by the website.
 
-## Uploading the bot files
+## Run locally
 
-Upload the bot's source files to this repository, then commit and push them to
-the `main` branch. Keep the original folder structure when possible so the bot
-can be restored with minimal changes.
+```bash
+npm install
+npm install --prefix bots/anita-v2 --ignore-scripts
+npm rebuild sharp --prefix bots/anita-v2
+npm start
+```
 
-## After uploading
+Open `http://localhost:3000`, choose Queen Anita v2, enter your WhatsApp number
+with its country code, then use the displayed pairing code on WhatsApp.
 
-Add the project's setup instructions, required environment variables, and
-commands for starting the bot to this README.
+The old bot's dependencies are installed separately because its source package
+is kept unchanged. The pairing credentials are saved under
+`bots/anita-v2/lib/Sessions`, which is ignored by Git.
+
+## Development
+
+```bash
+npm run dev
+npm test
+```
+
+Set `PORT` in `.env` or your process environment to change the website port.
+
+## Bot catalog
+
+The website lists the uploaded bot archives. Only Queen Anita v2 is enabled;
+RxhL V9, Sc Bug V4.0, and Venom 2.1 remain marked as coming soon until their
+source is restored and validated.

@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/
+logs/
+bots/anita-v2/lib/Sessions/

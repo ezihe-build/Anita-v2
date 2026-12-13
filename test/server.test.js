@@ -1,0 +1,50 @@
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const { createApp } = require("../server");
+const { normalizePhoneNumber } = require("../lib/pairing");
+
+test("normalizes WhatsApp numbers", () => {
+  assert.equal(normalizePhoneNumber("+234 801 234 5678"), "2348012345678");
+  assert.equal(normalizePhoneNumber("002348012345678"), "2348012345678");
+});
+
+test("rejects invalid WhatsApp numbers", () => {
+  assert.throws(
+    () => normalizePhoneNumber("123"),
+    /valid WhatsApp number/
+  );
+});
+
+test("serves the bot catalog and validates pair requests", async () => {
+  const app = createApp({
+    botManager: {
+      status: () => ({ running: false, pid: null })
+    },
+    pairingManager: {
+      requestPairingCode: async () => ({ status: "code-ready", code: "ABCD-EFGH" })
+    }
+  });
+  const server = app.listen(0);
+
+  try {
+    const address = server.address();
+    const baseUrl = `http://127.0.0.1:${address.port}`;
+
+    const botsResponse = await fetch(`${baseUrl}/api/bots`);
+    assert.equal(botsResponse.status, 200);
+    const bots = await botsResponse.json();
+    assert.equal(bots.bots[0].id, "anita-v2");
+    assert.equal(bots.bots[0].available, true);
+
+    const invalidResponse = await fetch(`${baseUrl}/api/pair`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ botId: "anita-v2" })
+    });
+    assert.equal(invalidResponse.status, 400);
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()));
+    });
+  }
+});

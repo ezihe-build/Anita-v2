@@ -1,0 +1,160 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #07111f;
+  color: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(34, 197, 94, 0.16), transparent 34rem),
+    #07111f;
+}
+
+.page-shell {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.hero {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: #4ade80;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 680px;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 8vw, 4.5rem);
+  line-height: 0.95;
+}
+
+.hero-copy,
+.field-help {
+  color: #94a3b8;
+}
+
+.panel {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.92);
+}
+
+.bot-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bot-card {
+  padding: 1rem;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.bot-card:focus-visible,
+.bot-card.selected {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+.bot-card[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.bot-card h3,
+.bot-card p {
+  margin: 0 0 0.5rem;
+}
+
+.status {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.status.available {
+  color: #4ade80;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.field-help {
+  margin-top: 0;
+}
+
+input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #475569;
+  border-radius: 0.75rem;
+  background: #020617;
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.result {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: #94a3b8;
+}
+
+.result.success {
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #052e16;
+  color: #dcfce7;
+  text-align: center;
+}
+
+.result.success strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 2rem;
+  letter-spacing: 0.18em;
+}
+
+.result.error {
+  color: #fca5a5;
+}
+
+.instructions ol {
+  padding-left: 1.25rem;
+  color: #cbd5e1;
+}
