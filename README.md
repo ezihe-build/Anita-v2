@@ -33,6 +33,8 @@ npm test
 
 Set `PORT` in `.env` or your process environment to change the website port.
 Set `HUGGING_FACE_TOKEN` if you want to use Anita's image-generation features.
+Set `CUSTOM_PAIRING_CODE` to change the exact WhatsApp pairing code. It defaults
+to `RICHYDEV`.
 
 ## Bot catalog
 

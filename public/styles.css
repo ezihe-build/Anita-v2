@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   font-family: Inter, system-ui, sans-serif;
-  background: #07111f;
-  color: #f8fafc;
+  background: #050505;
+  color: #ffffff;
 }
 
 * {
@@ -13,8 +13,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(34, 197, 94, 0.16), transparent 34rem),
-    #07111f;
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 34rem),
+    #050505;
 }
 
 .page-shell {
@@ -28,7 +28,7 @@ body {
 }
 
 .eyebrow {
-  color: #4ade80;
+  color: #ffffff;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -43,15 +43,15 @@ h1 {
 
 .hero-copy,
 .field-help {
-  color: #94a3b8;
+  color: #b8b8b8;
 }
 
 .panel {
   margin-top: 1.25rem;
   padding: 1.5rem;
-  border: 1px solid #1e293b;
+  border: 1px solid #303030;
   border-radius: 1rem;
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(10, 10, 10, 0.96);
 }
 
 .bot-list {
@@ -61,7 +61,7 @@ h1 {
 
 .bot-card {
   padding: 1rem;
-  border: 1px solid #334155;
+  border: 1px solid #444444;
   border-radius: 0.75rem;
   cursor: pointer;
   outline: none;
@@ -69,8 +69,8 @@ h1 {
 
 .bot-card:focus-visible,
 .bot-card.selected {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
 }
 
 .bot-card[aria-disabled="true"] {
@@ -84,12 +84,12 @@ h1 {
 }
 
 .status {
-  color: #94a3b8;
+  color: #b8b8b8;
   font-size: 0.875rem;
 }
 
 .status.available {
-  color: #4ade80;
+  color: #ffffff;
 }
 
 label {
@@ -105,10 +105,10 @@ label {
 input {
   width: 100%;
   padding: 0.9rem 1rem;
-  border: 1px solid #475569;
+  border: 1px solid #555555;
   border-radius: 0.75rem;
-  background: #020617;
-  color: #f8fafc;
+  background: #000000;
+  color: #ffffff;
   font-size: 1rem;
 }
 
@@ -118,8 +118,8 @@ button {
   padding: 0.9rem 1rem;
   border: 0;
   border-radius: 0.75rem;
-  background: #22c55e;
-  color: #052e16;
+  background: #ffffff;
+  color: #000000;
   font-weight: 800;
   cursor: pointer;
 }
@@ -132,14 +132,14 @@ button:disabled {
 .result {
   min-height: 1.5rem;
   margin-top: 1rem;
-  color: #94a3b8;
+  color: #b8b8b8;
 }
 
 .result.success {
   padding: 1.25rem;
   border-radius: 0.75rem;
-  background: #052e16;
-  color: #dcfce7;
+  background: #111111;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -151,10 +151,15 @@ button:disabled {
 }
 
 .result.error {
-  color: #fca5a5;
+  color: #ffffff;
 }
 
 .instructions ol {
   padding-left: 1.25rem;
-  color: #cbd5e1;
+  color: #d8d8d8;
+}
+
+.notice p {
+  margin-bottom: 0;
+  color: #d8d8d8;
 }
