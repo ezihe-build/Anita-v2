@@ -1097,10 +1097,12 @@ const {
   generateWAMessageFromContent,
   extractMessageContent,
   generateMessageID,
-  makeInMemoryStore,
   makeCacheableSignalKeyStore,
   jidDecode
 } = require("@whiskeysockets/baileys");
+const {
+  makeInMemoryStore
+} = require("anita-baileys-6");
 const {
   sck,
   groupdb,

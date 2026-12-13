@@ -26,9 +26,11 @@ let {
   useMultiFileAuthState,
   generateForwardMessageContent,
   generateWAMessageFromContent,
-  makeInMemoryStore,
   jidDecode
 } = require("@whiskeysockets/baileys");
+const {
+  makeInMemoryStore
+} = require("anita-baileys-6");
 var last_status = {};
 global.setCmdAlias = {};
 global.AstroOfficial = false;
@@ -133,7 +135,7 @@ async function syncdb() {
     printQRInTerminal: false,
     browser: ["Windows", "chrome", ""],
     fireInitQueries: true,
-    shouldSyncHistoryMessage: true,
+    shouldSyncHistoryMessage: () => true,
     downloadHistory: true,
     syncFullHistory: true,
     generateHighQualityLinkPreview: true,
