@@ -36,6 +36,10 @@ test("serves the bot catalog and validates pair requests", async () => {
     const bots = await botsResponse.json();
     assert.equal(bots.bots[0].id, "anita-v2");
     assert.equal(bots.bots[0].available, true);
+    assert.deepEqual(
+      bots.bots.filter((bot) => bot.available).map((bot) => bot.id),
+      ["anita-v2", "rxhl-v9", "sc-bug-v4", "venom-2-1"]
+    );
 
     const invalidResponse = await fetch(`${baseUrl}/api/pair`, {
       method: "POST",

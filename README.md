@@ -24,6 +24,9 @@ The website uses Baileys 7.2.1 to request pairing codes because that version
 waits for WhatsApp to confirm the pairing request. Anita v2 itself keeps its
 original 6.6.0 runtime.
 
+RxhL V9, Sc Bug V4.0, and Venom 2.1 are available as safe pairing-test builds.
+They connect only after pairing and do not load their original attack modules.
+
 ## Development
 
 ```bash
@@ -38,6 +41,5 @@ to `RICHYDEV`.
 
 ## Bot catalog
 
-The website lists the uploaded bot archives. Only Queen Anita v2 is enabled;
-RxhL V9, Sc Bug V4.0, and Venom 2.1 remain marked as coming soon until their
-source is restored and validated.
+The website lists all four bots. RxhL V9, Sc Bug V4.0, and Venom 2.1 are
+pairing-test builds that intentionally omit their original attack modules.
