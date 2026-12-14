@@ -25,7 +25,8 @@ waits for WhatsApp to confirm the pairing request. Anita v2 itself keeps its
 original 6.6.0 runtime.
 
 RxhL V9, Sc Bug V4.0, and Venom 2.1 are available as safe pairing-test builds.
-They connect only after pairing and do not load their original attack modules.
+They connect only after pairing, do not load their original attack modules, and
+can be re-paired when an old test session is stale.
 
 ## Development
 

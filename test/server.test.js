@@ -15,6 +15,13 @@ test("rejects invalid WhatsApp numbers", () => {
   );
 });
 
+test("safe test bots are marked for re-pairing", () => {
+  const { getBot } = require("../lib/bots");
+  assert.equal(getBot("rxhl-v9").allowRepair, true);
+  assert.equal(getBot("sc-bug-v4").allowRepair, true);
+  assert.equal(getBot("venom-2-1").allowRepair, true);
+});
+
 test("serves the bot catalog and validates pair requests", async () => {
   const app = createApp({
     botManager: {
